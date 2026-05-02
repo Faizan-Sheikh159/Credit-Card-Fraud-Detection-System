@@ -1,0 +1,42 @@
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment Variables
+.env
+
+# VS Code
+.vscode/
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Dataset
+data/
+
+# Trained Models
+models/*.pkl
+
+# Generated Output Files
+outputs/*.csv
+
+# Temporary Files
+*.log
+*.tmp
+
+# Flask Cache
+instance/
+.webassets-cache
+
+# Build Files
+build/
+dist/
+*.egg-info/

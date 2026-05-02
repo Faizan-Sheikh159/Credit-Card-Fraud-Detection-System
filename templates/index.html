@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Credit Card Fraud Detection Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">💳</div>
+            <div>
+                <h2>FraudShield</h2>
+                <p>AI Banking Analytics</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#overview" class="active">Overview</a>
+            <a href="#analytics">Analytics</a>
+            <a href="#predict">Prediction</a>
+            <a href="#alerts">Fraud Alerts</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Model</p>
+            <h4>Random Forest + SMOTE</h4>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+        <!-- Hero -->
+        <section class="hero" id="overview">
+            <div>
+                <p class="eyebrow">Machine Learning Banking Project</p>
+                <h1>Credit Card Fraud Detection System</h1>
+                <p class="hero-text">
+                    A premium AI dashboard for detecting suspicious credit card transactions,
+                    monitoring fraud patterns, and simulating real-world banking alerts.
+                </p>
+            </div>
+
+            <div class="hero-card">
+                <p>Fraud Risk Rate</p>
+
+                {% if data %}
+                <h2>{{ data.fraud_rate }}%</h2>
+                <span>Detected from transaction dataset</span>
+                {% else %}
+                <h2>--</h2>
+                <span>Dataset not found</span>
+                {% endif %}
+            </div>
+        </section>
+
+        {% if data %}
+
+        <!-- KPI Cards -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <p>Total Transactions</p>
+                <h2>{{ data.total_transactions }}</h2>
+                <span>Processed records</span>
+            </div>
+
+            <div class="kpi-card danger">
+                <p>Fraud Transactions</p>
+                <h2>{{ data.fraud_transactions }}</h2>
+                <span>Suspicious records</span>
+            </div>
+
+            <div class="kpi-card success">
+                <p>Normal Transactions</p>
+                <h2>{{ data.normal_transactions }}</h2>
+                <span>Legitimate records</span>
+            </div>
+
+            <div class="kpi-card">
+                <p>Average Amount</p>
+                <h2>₹{{ data.avg_amount }}</h2>
+                <span>Mean transaction value</span>
+            </div>
+        </section>
+
+        <!-- Analytics -->
+        <section class="dashboard-grid" id="analytics">
+
+            <div class="panel chart-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Class Distribution</h3>
+                        <p>Normal vs fraudulent transaction split</p>
+                    </div>
+                </div>
+                <canvas id="classChart"></canvas>
+            </div>
+
+            <div class="panel chart-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Average Amount Comparison</h3>
+                        <p>Fraud amount pattern vs normal transaction amount</p>
+                    </div>
+                </div>
+                <canvas id="amountChart"></canvas>
+            </div>
+
+            <div class="panel chart-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Transaction Risk Segments</h3>
+                        <p>Low, medium, and high-value transaction zones</p>
+                    </div>
+                </div>
+                <canvas id="riskChart"></canvas>
+            </div>
+
+            <div class="panel insight-panel">
+                <h3>Model Insight</h3>
+                <p>
+                    Fraud detection datasets are usually highly imbalanced.
+                    So this dashboard focuses on fraud rate, alert generation,
+                    high-value risk zones, and real-time style transaction prediction.
+                </p>
+
+                <div class="insight-box">
+                    <span>Highest Transaction</span>
+                    <strong>₹{{ data.max_amount }}</strong>
+                </div>
+
+                <div class="insight-box">
+                    <span>Total Transaction Value</span>
+                    <strong>₹{{ data.total_amount }}</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Prediction Form -->
+        <section class="prediction-section" id="predict">
+
+            <div class="panel prediction-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Live Transaction Risk Prediction</h3>
+                        <p>Enter transaction features to simulate real-time fraud detection</p>
+                    </div>
+                </div>
+
+                <form method="POST" class="prediction-form">
+
+                    <div class="form-grid">
+
+                        <div class="input-group">
+                            <label for="Time">Time</label>
+                            <input id="Time" type="number" step="any" name="Time" required placeholder="Example: 1200">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Amount">Amount</label>
+                            <input id="Amount" type="number" step="any" name="Amount" required placeholder="Example: 2500">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="V1">V1</label>
+                            <input id="V1" type="number" step="any" name="V1" required placeholder="Example: -1.24">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="V2">V2</label>
+                            <input id="V2" type="number" step="any" name="V2" required placeholder="Example: 0.72">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="V3">V3</label>
+                            <input id="V3" type="number" step="any" name="V3" required placeholder="Example: 1.18">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="V4">V4</label>
+                            <input id="V4" type="number" step="any" name="V4" required placeholder="Example: -0.31">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="V5">V5</label>
+                            <input id="V5" type="number" step="any" name="V5" required placeholder="Example: 0.42">
+                        </div>
+
+                    </div>
+
+                    <button type="submit">Analyze Transaction</button>
+
+                </form>
+            </div>
+
+            {% if prediction %}
+            <div class="prediction-result {{ prediction.status }}">
+                <p>Prediction Result</p>
+                <h2>{{ prediction.result }}</h2>
+                <span>Fraud Probability: {{ prediction.probability }}%</span>
+                <small>{{ prediction.message }}</small>
+            </div>
+            {% endif %}
+
+        </section>
+
+        <!-- Fraud Alerts -->
+        <section class="panel alerts-panel" id="alerts">
+            <div class="panel-header">
+                <div>
+                    <h3>Recent Fraud Alerts</h3>
+                    <p>Latest suspicious transactions from the dataset</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Amount</th>
+                            <th>V1</th>
+                            <th>V2</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for row in data.recent_frauds %}
+                        <tr>
+                            <td>{{ row.Time }}</td>
+                            <td>₹{{ row.Amount }}</td>
+                            <td>{{ "%.3f"|format(row.V1) }}</td>
+                            <td>{{ "%.3f"|format(row.V2) }}</td>
+                            <td>
+                                <span class="badge-danger">Fraud</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        {% else %}
+
+        <section class="panel">
+            <h3>Dataset Not Found</h3>
+            <p>Please keep your dataset at:</p>
+            <code>data/creditcard.csv</code>
+        </section>
+
+        {% endif %}
+
+    </main>
+</div>
+
+{% if data %}
+<script>
+    window.classChartData = JSON.parse('{{ data.class_chart | tojson | safe }}');
+    window.amountChartData = JSON.parse('{{ data.amount_chart | tojson | safe }}');
+    window.riskChartData = JSON.parse('{{ data.risk_segments | tojson | safe }}');
+</script>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endif %}
+
+</body>
+</html>
